@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kejuaraan IPSI CUP II</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#galeri" class="brand">
+        <span class="brand-badge" aria-hidden="true">⚔️</span>
+        <div>
+          <strong>Arsip Silat Dikapasita Banyuasin</strong>
+          <small>Kenangan &amp; Daftar Juara</small>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#rekap">Rekap Medali</a>
+        <a href="#galeri">Galeri Momen</a>
+        <a href="#medali">Daftar Juara</a>
+        <a href="#tambah-kenangan" class="nav-cta">+ Tambah Kenangan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Rekap Prestasi & Sapaan Pengunjung -->
+    <section id="rekap" class="summary-section">
+      <div class="container">
+        <div class="welcome-banner">
+          <div>
+            <span class="pill">⚔️ Ruang Kenangan Bersama</span>
+            <h1 id="visitor-greeting">Selamat Datang!</h1>
+          </div>
+          <div class="welcome-banner-actions">
+            <button id="change-name-btn" class="btn btn-secondary" type="button">Ganti Nama</button>
+            <a href="#tambah-kenangan" class="btn btn-primary">+ Tambah Kenangan</a>
+          </div>
+        </div>
+
+        <aside class="stats-panel" aria-label="Rekap perolehan medali">
+          <div class="stats-header">
+            <h2>Rekap Prestasi Kontingen</h2>
+            <span id="sync-status-badge" class="badge-live">Memuat...</span>
+          </div>
+          <div class="medal-grid">
+            <div class="medal-card gold">
+              <span class="medal-icon" aria-hidden="true">🥇</span>
+              <strong id="count-gold">0</strong>
+              <span>Medali Emas</span>
+            </div>
+            <div class="medal-card silver">
+              <span class="medal-icon" aria-hidden="true">🥈</span>
+              <strong id="count-silver">0</strong>
+              <span>Medali Perak</span>
+            </div>
+            <div class="medal-card bronze">
+              <span class="medal-icon" aria-hidden="true">🥉</span>
+              <strong id="count-bronze">0</strong>
+              <span>Medali Perunggu</span>
+            </div>
+          </div>
+          <div class="stats-footer">
+            <div>
+              <small>Nama Pengunjung</small>
+              <strong id="active-visitor-name">-</strong>
+            </div>
+            <div>
+              <small>Total Momen</small>
+              <strong id="count-memories">0 Kenangan</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Galeri Kenangan -->
+    <section id="galeri" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">DOKUMENTASI &amp; CERITA</span>
+            <h2>Galeri Kenangan Gelanggang</h2>
+          </div>
+          <div class="gallery-controls">
+            <div class="search-box">
+              <label for="search-input" class="sr-only">Cari kenangan</label>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Cari nama atlet, pengirim, atau cerita..."
+              />
+            </div>
+            <button id="refresh-btn" class="btn btn-secondary btn-refresh" type="button">
+              ↻ Muat Ulang
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter kategori kenangan">
+          <button class="filter-btn active" data-category="Semua" type="button">Semua</button>
+          <button class="filter-btn" data-category="Tanding" type="button">Tanding</button>
+          <button class="filter-btn" data-category="Tunggal" type="button">Tunggal</button>
+          <button class="filter-btn" data-category="Ganda" type="button">Ganda</button>
+          <button class="filter-btn" data-category="Regu" type="button">Regu</button>
+          <button class="filter-btn" data-category="Momen Kontingen" type="button">Momen Kontingen</button>
+        </div>
+
+        <div id="memory-grid" class="memory-grid"></div>
+        <p id="empty-state" class="empty-state hidden">
+          Tidak ada kenangan yang cocok dengan pencarian atau kategori tersebut.
+        </p>
+      </div>
+    </section>
+
+    <!-- Daftar Peraih Medali -->
+    <section id="medali" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">HALL OF FAME</span>
+            <h2>Daftar Peraih Medali &amp; Kategori</h2>
+          </div>
+          <div class="medal-filter">
+            <label for="medal-select" class="sr-only">Filter medali</label>
+            <select id="medal-select">
+              <option value="Semua">Semua Medali</option>
+              <option value="Emas">🥇 Medali Emas</option>
+              <option value="Perak">🥈 Medali Perak</option>
+              <option value="Perunggu">🥉 Medali Perunggu</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pesilat / Tim</th>
+                <th>Kategori</th>
+                <th>Kelas / Nomor</th>
+                <th>Babak Puncak</th>
+                <th>Capaian</th>
+              </tr>
+            </thead>
+            <tbody id="medal-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Tambah Kenangan -->
+    <section id="tambah-kenangan" class="section">
+      <div class="container form-layout">
+        <div class="form-intro">
+          <span class="section-kicker">BUKU KENANGAN DIGITAL</span>
+          <h2>Tambahkan Momen Kejuaraanmu</h2>
+          <p>
+            Punya cerita tak terlupakan saat bertanding, pemanasan di pinggir matras, atau foto bersama pelatih dan tim? Simpan di sini agar bisa dikenang bersama.
+          </p>
+          <ul class="tips-list">
+            <li>Jika <code>config.js</code> sudah diisi Supabase, semua kenangan tersimpan online dan otomatis terlihat di perangkat lain.</li>
+            <li>Siapa saja yang membuka link website ini bisa menambahkan cerita serta foto kenangan.</li>
+            <li>Setiap kenangan punya tombol <strong>Hapus</strong> sendiri tanpa menghapus kenangan lainnya.</li>
+          </ul>
+        </div>
+
+        <form id="memory-form" class="memory-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="input-title">Judul Momen *</label>
+              <input id="input-title" type="text" required placeholder="Contoh: Tendangan Sabit Penentu di Final" />
+            </div>
+            <div class="field">
+              <label for="input-athlete">Nama Pesilat / Tim *</label>
+              <input id="input-athlete" type="text" required placeholder="Contoh: Raka Pratama" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="input-category">Kategori *</label>
+              <select id="input-category" required>
+                <option value="Tanding">Tanding</option>
+                <option value="Tunggal">Tunggal</option>
+                <option value="Ganda">Ganda</option>
+                <option value="Regu">Regu</option>
+                <option value="Momen Kontingen">Momen Kontingen</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="input-class">Kelas / Nomor</label>
+              <input id="input-class" type="text" placeholder="Contoh: Kelas D Putra / Dewasa" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="input-medal">Capaian / Medali</label>
+              <select id="input-medal">
+                <option value="Tanpa Medali">Momen Kebersamaan</option>
+                <option value="Emas">Emas</option>
+                <option value="Perak">Perak</option>
+                <option value="Perunggu">Perunggu</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="input-date">Tanggal Momen</label>
+              <input id="input-date" type="date" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="input-author">Ditambahkan Oleh (Nama Kamu)</label>
+              <input id="input-author" type="text" placeholder="Contoh: Riki / Pelatih / Ofisial" />
+            </div>
+            <div class="field">
+              <label for="input-photo">Foto Kenangan (Opsional)</label>
+              <input id="input-photo" type="file" accept="image/*" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-story">Cerita / Kesan &amp; Pesan *</label>
+            <textarea
+              id="input-story"
+              rows="4"
+              required
+              placeholder="Ceritakan momen paling berkesan di gelanggang..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Simpan Kenangan</button>
+          <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pop-up Selamat Datang -->
+  <div id="welcome-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="modal-backdrop" id="welcome-backdrop"></div>
+    <div class="modal-card welcome-card">
+      <button id="welcome-close" class="modal-close hidden" type="button" aria-label="Tutup">✕</button>
+      <div class="welcome-body">
+        <span class="pill">⚔️ Arsip Silat Dikapasita Banyuasin</span>
+        <h2 id="welcome-title">Selamat Datang!</h2>
+        <p class="welcome-desc">
+          Masukkan namamu terlebih dahulu sebelum melihat dan menambahkan kenangan kejuaraan.
+        </p>
+        <form id="welcome-form" class="welcome-form">
+          <div class="field">
+            <label for="welcome-name-input">Nama Kamu *</label>
+            <input
+              id="welcome-name-input"
+              type="text"
+              required
+              maxlength="60"
+              placeholder="Contoh: Riki Alfiansyah"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Masuk ke Arsip</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Kenangan -->
+  <div id="memory-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Tutup detail">✕</button>
+      <div id="modal-visual" class="modal-visual"></div>
+      <div class="modal-body">
+        <div class="modal-tags" id="modal-tags"></div>
+        <h3 id="modal-title"></h3>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+        <p class="modal-story" id="modal-story"></p>
+        <div class="modal-footer">
+          <span id="modal-date"></span>
+          <button id="modal-delete" class="btn btn-danger" type="button">Hapus Kenangan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Dibuat untuk mengenang perjuangan dan persaudaraan di gelanggang Pencak Silat.</p>
+      <small>Salam Pencak Silat • Sportif, Tangguh, Berbudaya</small>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
